@@ -324,18 +324,7 @@ ChronosAI treats retrieved clinical notes as untrusted input and applies securit
 
 ---
 
-## 09. Roadmap — AI Engineering Portfolio
-
-| Status | Project | Focus |
-|---|---|---|
-| ☑ | **CHRONOSAI** | Longitudinal clinical RAG, claim verification and injection defense |
-| □ | **SENTINEL** | Agentic sepsis triage — LangGraph, scoped agent capabilities and circuit breakers |
-| □ | **CLEARPATH** | FHIR-native prior authorization broker — field-level redaction and hash-chained audit |
-| □ | **AEGIS** | Safety-focused evaluation framework — ASR/CHER divergence across deployment conditions |
-
----
-
-## 10. Scope & Disclaimer
+## 9. Scope & Disclaimer
 
 ChronosAI is an AI engineering and research prototype demonstrating retrieval security, evidence grounding and longitudinal clinical information processing.
 
@@ -347,10 +336,9 @@ The reported evaluation metrics are demonstration results and should not be inte
 
 <div align="center">
 
-**CHRONOSAI — PROJECT 01 / 04**
 
 *Engineering trust into longitudinal clinical AI.*
 
-**2026 AI Engineering Portfolio**
+**Dylan RAMI - 2026 AI Engineering Portfolio**
 
 </div>
