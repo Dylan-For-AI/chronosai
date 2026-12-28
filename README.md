@@ -12,8 +12,6 @@
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-A61E1E?logo=postgresql&logoColor=white)](https://postgresql.org)
 [![License](https://img.shields.io/badge/License-MIT-2D5F3F)](./LICENSE)
 
-**Project 01 / 04 — 2026 AI Engineering Portfolio**
-
 </div>
 
 ---
@@ -54,22 +52,22 @@ Every retrieved document is security-scanned before entering the generation cont
                          ▼
               ┌─────────────────────┐
               │  1. INPUT SECURITY  │
-              │  Injection scoring │
-              │  Threshold: 0.60   │
+              │  Injection scoring  │
+              │  Threshold: 0.60    │
               └──────────┬──────────┘
                          │
                          ▼
               ┌─────────────────────┐
               │  2. HYBRID RETRIEVAL│
               │  Qdrant + Recency   │
-              │  Patient timeline  │
+              │  Patient timeline   │
               └──────────┬──────────┘
                          │
                          ▼
               ┌─────────────────────┐
               │  3. CHUNK SECURITY  │
-              │  Injection scanning│
-              │  Drop / Sanitize   │
+              │  Injection scanning │
+              │  Drop / Sanitize    │
               └──────────┬──────────┘
                          │
                          ▼
