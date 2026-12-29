@@ -69,9 +69,24 @@ def _extractive_fallback(question: str, chunks: list[dict]) -> str:
     if not picked or picked[0][2] < 0.36:
         return "Not documented in the available records."
 
-    picked.sort(key=lambda x: (x[1], -x[2]))
-    return " ".join(f"{s} [SOURCE {idx}]." for s, idx, _ in picked)
+    def _date_key(item):
+        s, idx, _ = item
+        try:
+            return chunks[idx - 1].get("recorded_at", "")
+        except Exception:
+            return ""
 
+    picked.sort(key=_date_key)
+
+    parts = []
+    for s, idx, _ in picked:
+        try:
+            d = chunks[idx - 1].get("recorded_at", "")[:10]
+        except Exception:
+            d = ""
+        prefix = f"[{d}] " if d else ""
+        parts.append(f"{prefix}{s} [SOURCE {idx}].")
+    return " ".join(parts)
 async def _call_groq(prompt: str) -> Optional[str]:
     if not settings.groq_api_key:
         return None

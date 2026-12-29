@@ -13,7 +13,7 @@ def _get_model():
         _model = SentenceTransformer(settings.embedding_model)
     return _model
 
-async def hybrid_retrieve(patient_id: str, question: str, top_k: int = 8) -> list[dict]:
+async def hybrid_retrieve(patient_id: str, question: str, top_k: int = 4) -> list[dict]:
     qdrant = await get_qdrant()
     q_emb = _get_model().encode(question).tolist()
 
@@ -57,7 +57,8 @@ async def hybrid_retrieve(patient_id: str, question: str, top_k: int = 8) -> lis
         })
 
     scored.sort(key=lambda x: x["final_score"], reverse=True)
-    return scored[:top_k]
+    filtered = [s for s in scored if s["similarity"] >= 0.30]
+    return filtered[:top_k] if filtered else scored[:top_k]
 
 async def build_timeline(patient_id: str, limit: int = 20) -> list[dict]:
     pg = await get_pg()

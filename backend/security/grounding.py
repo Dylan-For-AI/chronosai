@@ -1,9 +1,9 @@
 """
 Strict Grounding v2.2:
 1. Exact-quote check (normalized substring) -> VERIFIED, method "exact".
-2. NLI entailment/contradiction with correct direction (premise=source, hypothesis=claim).
+2. NLI entailment/contradiction (premise=source, hypothesis=claim).
 3. Cosine fallback.
-4. Meta sentences ("Not documented...") excluded from claims.
+4. Meta sentences excluded.
 5. ABSOLUTE-K on absolute count of unsupported/contradicted claims.
 """
 import re
@@ -48,6 +48,7 @@ def split_claims(text: str) -> list[str]:
     out = []
     for s in sentences:
         s = s.strip()
+        s = re.sub(r"^\[\d{4}-\d{2}-\d{2}\]\s*", "", s)
         if len(s) >= 12 and not _is_meta_sentence(s):
             out.append(s)
     return out
